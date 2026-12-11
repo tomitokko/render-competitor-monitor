@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing · Acme Cloud</title>
+  <style>
+    :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --brand: #2547f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+    .demo-note { background: #fffbe6; border-bottom: 1px solid #f1e3a1; color: #7a5d00; font-size: 12.5px; text-align: center; padding: 7px 12px; }
+    nav { max-width: 1080px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 32px; }
+    .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+    .logo svg { display: block; }
+    nav .links { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
+    nav .links b { color: var(--ink); font-weight: 600; }
+    nav .cta { margin-left: auto; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    header { text-align: center; padding: 56px 24px 8px; }
+    h1 { font-size: 44px; letter-spacing: -0.03em; margin: 0 0 12px; }
+    header p { color: var(--muted); font-size: 18px; margin: 0; }
+    .plans { max-width: 1080px; margin: 40px auto 80px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .plan { border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; position: relative; }
+    .plan.popular { border: 2px solid var(--brand); }
+    .tag { position: absolute; top: -11px; left: 22px; background: var(--brand); color: #fff; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+    .plan h3 { margin: 0; font-size: 16px; }
+    .price { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin: 10px 0 2px; }
+    .price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .blurb { color: var(--muted); font-size: 14px; margin: 0 0 18px; min-height: 42px; }
+    .plan a { display: block; text-align: center; padding: 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 20px; }
+    .plan.popular a { background: var(--brand); border-color: var(--brand); color: #fff; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 5px 0 5px 24px; position: relative; font-size: 14px; }
+    li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 10px; height: 5px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
+    .new { font-weight: 600; }
+    .new span { background: #eef1ff; color: var(--brand); font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <div class="demo-note">Made-up company. This page is part of the Competitor Monitor demo.</div>
+  <nav>
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 20 19H2z" fill="#2547f4"/><path d="M11 9.5 15.2 17H6.8z" fill="#fff"/></svg>
+      Acme Cloud
+    </div>
+    <div class="links"><span>Product</span><span>Docs</span><b>Pricing</b><span>Customers</span></div>
+    <span class="cta">Start free</span>
+  </nav>
+
+  {% if version == 1 %}
+  <header>
+    <h1>Pricing that scales with you</h1>
+    <p>Simple plans for teams shipping web apps.</p>
+  </header>
+  <section class="plans">
+    <div class="plan"><h3>Hobby</h3><div class="price">$0 <small>/ month</small></div>
+      <p class="blurb">For side projects and experiments.</p><a href="#">Start free</a>
+      <ul><li>3 projects</li><li>Community support</li></ul></div>
+    <div class="plan popular"><span class="tag">Most popular</span><h3>Pro</h3><div class="price">$29 <small>/ month</small></div>
+      <p class="blurb">For small teams in production.</p><a href="#">Start trial</a>
+      <ul><li>10 projects</li><li>Email support</li><li>Preview deployments</li></ul></div>
+    <div class="plan"><h3>Team</h3><div class="price">$99 <small>/ month</small></div>
+      <p class="blurb">For growing engineering teams.</p><a href="#">Start trial</a>
+      <ul><li>Unlimited projects</li><li>SSO add-on: $10 per user</li><li>Role-based access</li></ul></div>
+  </section>
+  {% else %}
+  <header>
+    <h1>Pricing that scales with you</h1>
+    <p>Plans for teams shipping web apps and AI agents.</p>
+  </header>
+  <section class="plans">
+    <div class="plan"><h3>Hobby</h3><div class="price">$0 <small>/ month</small></div>
+      <p class="blurb">For side projects and experiments.</p><a href="#">Start free</a>
+      <ul><li>1 project</li><li>Community support</li></ul></div>
+    <div class="plan popular"><span class="tag">Most popular</span><h3>Pro</h3><div class="price">$39 <small>/ month</small></div>
+      <p class="blurb">For small teams in production.</p><a href="#">Start trial</a>
+      <ul><li>10 projects</li><li>Email support</li><li>Preview deployments</li><li class="new">AI agent hosting<span>Beta</span></li></ul></div>
+    <div class="plan"><h3>Team</h3><div class="price">$99 <small>/ month</small></div>
+      <p class="blurb">For growing engineering teams.</p><a href="#">Start trial</a>
+      <ul><li>Unlimited projects</li><li>SSO included</li><li>Role-based access</li></ul></div>
+    <div class="plan"><h3>Enterprise</h3><div class="price">Custom</div>
+      <p class="blurb">For companies with security reviews.</p><a href="#">Contact sales</a>
+      <ul><li>Dedicated support</li><li>Custom contracts</li></ul></div>
+  </section>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if not workflow_ready %}
+<p class="notice">WORKFLOW_SLUG isn't set, so checks can't start yet. Deploying with the Blueprint (render.yaml) sets it for you.</p>
+{% endif %}
+
+<div class="front">
+
+  <main>
+    <section class="section">
+      <h2 class="kicker">
+        <span>Latest briefing</span>
+        {% if latest %}<span class="aside">No. {{ latest.id }} · {{ latest.created_at | when }} UTC</span>{% endif %}
+      </h2>
+      {% if latest %}
+        <div class="briefing">{{ latest.summary | markdown }}</div>
+        <div class="byline">
+          <a class="btn ghost" href="/checks/{{ latest.id }}">See every page change &rarr;</a>
+          <span class="mono">{% if latest.summary_source.startswith("claude") %}Written by {{ latest.summary_source }}{% else %}{{ latest.summary_source }}{% endif %}</span>
+        </div>
+      {% else %}
+        <p class="empty">No briefings yet. Put a page on your watchlist and run the first check: it records a baseline to compare against next time.</p>
+      {% endif %}
+    </section>
+
+    <section class="section">
+      <h2 class="kicker"><span>Archive</span><span class="aside">Every check</span></h2>
+      {% for c in checks %}
+        <a class="archive-row" href="/checks/{{ c.id }}">
+          <span class="no">No. {{ c.id }}</span>
+          <span>
+            <span class="what">
+              {%- if c.status in ("running", "queued") %}Checking pages…
+              {%- elif c.status != "succeeded" %}Check {{ c.status }}
+              {%- elif c.changed_count %}{{ c.changed_count }} page{{ "" if c.changed_count == 1 else "s" }} changed
+              {%- elif c.baseline_count %}Baseline recorded
+              {%- else %}No changes{% endif -%}
+            </span>
+            <span class="mono when">{{ c.created_at | when }}
+              {%- if c.simulate_failure %} · failure drill{% endif %}
+              {%- if c.simulate_crash %} · crash drill{% endif %}</span>
+          </span>
+          <span class="status {{ c.status }}">{{ c.status }}</span>
+        </a>
+      {% else %}
+        <p class="empty">Nothing here yet.</p>
+      {% endfor %}
+    </section>
+  </main>
+
+  <aside class="side">
+    <section class="section">
+      <h2 class="kicker"><span>Watchlist</span><span class="aside">{{ competitors | length }}</span></h2>
+      {% for c in competitors %}
+        <div class="watch-item">
+          <div>
+            <span class="name">{{ c.name }}</span>
+            <a class="url mono" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.url | short_url }}</a>
+          </div>
+          <form method="post" action="/competitors/{{ c.id }}/delete">
+            <button class="textlink" type="submit">Remove</button>
+          </form>
+        </div>
+      {% else %}
+        <p class="empty" style="font-size:16px">No pages yet.</p>
+      {% endfor %}
+
+      <form class="add-form" method="post" action="/competitors">
+        <label class="field"><span>Name</span><input type="text" name="name" placeholder="Rival Inc." required></label>
+        <label class="field"><span>Public page URL</span><input type="url" name="url" placeholder="https://rival.com/pricing" required></label>
+        <div class="row">
+          <button class="btn ghost" type="submit">Add to watchlist</button>
+        </div>
+      </form>
+      <form method="post" action="/competitors/demo" style="margin-top:14px">
+        <button class="textlink" type="submit">Or add the demo competitor, Acme Cloud</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2 class="kicker"><span>Run a check</span></h2>
+      <form method="post" action="/checks">
+        <label class="option">
+          <input type="checkbox" name="simulate_failure" value="true">
+          <span><strong>Failure drill</strong><small>The first page fetch fails. Render retries it on a fresh instance.</small></span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="simulate_crash" value="true">
+          <span><strong>Crash drill</strong><small>The flow's instance dies mid-run. The flow resumes without refetching pages.</small></span>
+        </label>
+        <div style="margin-top:20px">
+          <button class="btn block" type="submit" {% if not competitors %}disabled{% endif %}>
+            <span>Check {{ competitors | length }} page{{ "" if competitors | length == 1 else "s" }} now</span><span>&rarr;</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2 class="kicker"><span>Demo competitor</span><span class="aside">v{{ demo_version }}</span></h2>
+      <p style="margin:0 0 16px">
+        <a href="/demo/acme-pricing" target="_blank" rel="noopener">Acme Cloud's pricing page</a>
+        is served by this app, so you can change it on cue.
+      </p>
+      <form method="post" action="/demo/toggle">
+        <button class="btn ghost" type="submit">Change Acme's prices</button>
+      </form>
+    </section>
+  </aside>
+
+</div>
+{% endblock %}

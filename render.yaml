@@ -1,0 +1,45 @@
+# The whole architecture in one file: a web service, a workflow and Postgres.
+services:
+  - type: web
+    name: competitor-monitor
+    runtime: python
+    region: virginia
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: competitor-monitor-db
+          property: connectionString
+      - key: WORKFLOW_SLUG
+        fromService:
+          type: workflow
+          name: competitor-monitor-workflow
+          property: slug
+      - key: RENDER_API_KEY # lets the web service start workflow runs
+        sync: false
+      - key: APP_PASSWORD # optional: protects the dashboard (any username)
+        sync: false
+
+  - type: workflow
+    name: competitor-monitor-workflow
+    runtime: python
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: python workflow.py
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: competitor-monitor-db
+          property: connectionString
+      - key: ANTHROPIC_API_KEY # for the AI summary (falls back to a plain diff without it)
+        sync: false
+
+databases:
+  - name: competitor-monitor-db
+    region: virginia
+    plan: 0.1c-256mb
+    databaseName: competitor_monitor
+    ipAllowList: [] # private network only

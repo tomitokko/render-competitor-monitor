@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Competitor Monitor{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-row">
+      <a class="wordmark" href="/">Competitor <em>Monitor</em></a>
+      <p class="masthead-note">What changed on your competitors' pages, read and summarised for you.</p>
+    </div>
+    <div class="dateline">
+      <span>{{ today }}</span>
+      <span>{{ watch_count }} page{{ "" if watch_count == 1 else "s" }} on watch</span>
+      <span class="push">Python · Postgres · Render Workflows</span>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>
